@@ -38,4 +38,17 @@ skies, seeded stars, no gradients, no images), `game/src/main.js` is
 the game state and input, `game/src/audio.js` the synth cues.
 `main.ts` hands the game in with the vendored make.fun library.
 
+## Design notes
+
+The three scenes are drawn from one code path each, with the twin
+applying a single named variant per difference, so the two pictures
+can never drift apart by accident. Differences mix kinds on purpose:
+a colour swap, a missing lantern, a window going dark, a count
+changing, a shape altered. Scanning for only one kind of change
+never clears a scene, which keeps the last few differences honest.
+Markers ring gold on both panels, the counter always shows how many
+still hide, and the hint ring pulses pink so it reads at a glance.
+Screenshots are deterministic showcase states rendered by the game's
+own drawing code, mid-hunt, with several differences still unfound.
+
 MIT licensed; see `LICENSE`.
